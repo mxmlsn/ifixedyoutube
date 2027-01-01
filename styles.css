@@ -28,6 +28,19 @@
   display: none !important;
 }
 
+/* After a search YouTube focuses the first visible masthead button. With the guide
+   button gone that was the search box, whose suggestions then covered the results. */
+:root.yt-focus-minimal.yt-focus-search ytd-masthead #start {
+  position: absolute !important;
+  display: flex !important;
+  width: 1px !important;
+  min-width: 0 !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 :root.yt-focus-minimal #masthead-container {
   left: 0 !important;
   width: 100% !important;
@@ -288,7 +301,8 @@
     :root.yt-focus-home.yt-focus-recommendations-open
   )
   ytd-video-preview {
-  position: absolute !important;
+  /* Anchors our button; absolute would make the preview outgrow its card. */
+  position: relative !important;
 }
 
 :is(
@@ -299,7 +313,7 @@
   .yt-focus-preview__watch-later {
   position: absolute;
   z-index: 5;
-  top: 112px;
+  top: 102px;
   right: 16px;
   display: grid;
   width: 48px;
@@ -494,6 +508,7 @@
 
 /* Watch: player + native metadata/description, without recommendations. */
 :root.yt-focus-watch ytd-watch-flexy #related,
+:root.yt-focus-watch ytd-watch-flexy ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
 :root.yt-focus-watch ytd-watch-flexy #comments-leave-behind,
 :root.yt-focus-watch ytd-watch-flexy #chat,
 :root.yt-focus-watch ytd-watch-flexy ytd-live-chat-frame,
@@ -501,6 +516,12 @@
 :root.yt-focus-watch ytd-watch-flexy #shopping-timely-shelf,
 :root.yt-focus-watch ytd-watch-flexy #ticket-shelf,
 :root.yt-focus-watch ytd-watch-flexy #merch-shelf {
+  display: none !important;
+}
+
+/* Some viewers get a side rail instead of the description and comments below the
+   video. Its first tab is recommendations; Description and Comments stay. */
+:root.yt-focus-watch yt-side-rail-view-model [role="tablist"] > toggle-button-view-model:first-child {
   display: none !important;
 }
 
@@ -565,7 +586,7 @@
 /* Keep YouTube's own player sizing, ambient lighting, corners and fullscreen.
    Recommendations stay hidden, but native chapters/Ask panels can open. */
 :root.yt-focus-watch ytd-watch-flexy #secondary:not(:has(
-  ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]
+  ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]:not([target-id="engagement-panel-ads"])
 )) {
   display: none !important;
 }

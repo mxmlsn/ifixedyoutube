@@ -5,7 +5,8 @@
   "scripts": {
     "test": "node --test",
     "test:browser": "node scripts/check-watch.mjs",
-    "test:youtube": "node scripts/check-youtube.mjs"
+    "test:youtube": "node scripts/check-youtube.mjs",
+    "test:feeds": "node scripts/check-feeds.mjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

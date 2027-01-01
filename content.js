@@ -232,9 +232,13 @@
     }
 
     if (item.tagName === "YTD-RICH-ITEM-RENDERER") {
-      const renderer = item.querySelector(":scope > #content")?.firstElementChild;
+      // YouTube used to wrap the card in #content; now it is a direct child.
+      const wrapper = item.querySelector(":scope > #content") || item;
+      const isVideoCard = [...wrapper.children].some((child) =>
+        PLAIN_HOME_VIDEO_RENDERERS.has(child.tagName)
+      );
 
-      if (!renderer || !PLAIN_HOME_VIDEO_RENDERERS.has(renderer.tagName)) {
+      if (!isVideoCard) {
         return false;
       }
     }
@@ -680,7 +684,7 @@
     }
 
     const panelOpen = Boolean(document.querySelector(
-      'ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]'
+      'ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]:not([target-id="engagement-panel-ads"])'
     ));
     if (panelOpen !== watchPanelOpen) {
       watchPanelOpen = panelOpen;
@@ -727,7 +731,9 @@
       }
     });
 
-    description.insertAdjacentElement("afterend", button);
+    // The description row is a flex container, so the button goes below the row.
+    const row = description.closest("#bottom-row") || description;
+    row.insertAdjacentElement("afterend", button);
   }
 
   function cleanSubscriptions() {

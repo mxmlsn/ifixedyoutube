@@ -9,6 +9,12 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   await page.goto('https://www.youtube.com/watch?v=0QxKD3d_MsU&hl=en', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('ytd-watch-metadata h1')?.textContent.trim() && document.querySelector('video')?.readyState >= 2);
+  // The cookie dialog is shown only in some regions and blocks every click.
+  const reject = page.getByRole('button', { name: /reject (all|the use)/i }).first();
+  if (await reject.waitFor({ timeout: 8000 }).then(() => true, () => false)) {
+    await reject.click();
+    await reject.waitFor({ state: 'hidden' });
+  }
   await page.addStyleTag({ content: await readFile(new URL('styles.css', root), 'utf8') });
   // DevTools evaluation avoids YouTube's TrustedScript restriction on script tags.
   await page.evaluate(await readFile(new URL('content.js', root), 'utf8'));

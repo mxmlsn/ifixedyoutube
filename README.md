@@ -80,4 +80,6 @@ The browser check uses the local watch fixture at five viewport widths (390–19
 
 For an optional live check in a fresh signed-out browser, run `npm run test:youtube`. This checks a public YouTube watch page: native keyboard feedback, fullscreen scrolling and chapter-panel resizing. It needs network access and does not test signed-in Gemini responses.
 
-Локальная браузерная проверка проходит на пяти размерах окна (390–1920 px). Дополнительная проверка на настоящем YouTube без входа в аккаунт: `npm run test:youtube`. Проверяются штатные клавиши и индикация, fullscreen и главы; ответы Gemini с авторизацией не проверяются.
+`npm run test:feeds` loads the unpacked extension on live YouTube, signed out, and checks the home recommendations, Subscriptions grid, search and the comments button. Guests get no feeds, so real cards from a public channel are placed into those pages. Watch Later and inline previews need a signed-in browser. Set `SCREENSHOT_DIR` to save screenshots.
+
+Локальная браузерная проверка проходит на пяти размерах окна (390–1920 px). Дополнительная проверка на настоящем YouTube без входа в аккаунт: `npm run test:youtube`. Проверяются штатные клавиши и индикация, fullscreen и главы; ответы Gemini с авторизацией не проверяются. `npm run test:feeds` проверяет расширение на живом YouTube без входа: рекомендации на главной, сетку подписок, поиск и кнопку комментариев. Watch Later и preview при наведении так не проверить.

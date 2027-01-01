@@ -130,7 +130,7 @@ test("subscriptions and recommendations add a one-click Watch Later preview acti
   assert.match(source, /nativeMenuButton\.click\(\)/);
   assert.match(styles, /yt-focus-preview__watch-later/);
   assert.match(styles, /yt-focus-home\.yt-focus-recommendations-open/);
-  assert.match(styles, /top:\s*112px/);
+  assert.match(styles, /top:\s*102px/);
   assert.match(styles, /border-radius:\s*50%/);
 });
 
